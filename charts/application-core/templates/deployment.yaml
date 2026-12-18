@@ -62,7 +62,8 @@ spec:
     metadata:
       annotations:
         {{- toYaml .Values.podAnnotations | nindent 8 }}
-        {{- if .Values.emptyDir }}
+        {{- /* Default for pods with an emptyDir, unless podAnnotations already sets the key. */}}
+        {{- if and .Values.emptyDir (not (hasKey (.Values.podAnnotations | default dict) "cluster-autoscaler.kubernetes.io/safe-to-evict")) }}
         cluster-autoscaler.kubernetes.io/safe-to-evict: "true"
         {{- end }}
       labels:
