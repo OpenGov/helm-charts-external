@@ -21,7 +21,7 @@ rollouts:
 
 # Adds a Job that will run to update the Github Deployment Status
 githubDeploymentHook:
-  image: 918073871806.dkr.ecr.us-west-2.amazonaws.com/pro-github-deployment-hook:v0.1.1
+  image: 918073871806.dkr.ecr.us-west-2.amazonaws.com/pro-github-deployment-hook:v0.1.4
   enabled: false
   githubRepo: 'opengov/repo'
   # ConfigMapName that stores the environment name, log url, and github ref
